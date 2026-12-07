@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Fotos
+Name[en]=Photos
+Comment=Fotos e vídeos
+Exec=mosaic-photos
+Icon=/usr/share/mosaic/qml/Mosaic/Controls/icons/image.svg
+Categories=Graphics;Photography;
