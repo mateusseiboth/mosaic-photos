@@ -78,12 +78,14 @@ Flickable {
                                 anchors.centerIn: parent
                                 name: "play"
                                 size: 28
+                                color: "#ffffff"
                             }
                             Icon {
                                 visible: thumb.modelData.item.favorite
                                 anchors { right: parent.right; bottom: parent.bottom; margins: 4 }
                                 name: "star"
                                 size: 14
+                                color: "#ffffff"
                             }
                         }
                     }
