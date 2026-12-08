@@ -92,8 +92,9 @@ Page {
 
     AppBar {
         visible: viewer.chrome
-        // A barra segue o tema, translúcida sobre a foto.
-        color: Theme.light ? "#ccdddddd" : "#cc1f1f1f"
+        // Translúcida e escura sobre a foto nos dois temas, como no telefone;
+        // os ícones ficam brancos (a AppBar escolhe pela cor).
+        color: "#cc000000"
         buttons: [
             AppBarButton { icon: "share"; text: "compartilhar"; enabled: false },
             AppBarButton {
