@@ -15,6 +15,7 @@ The Photos app of **Mosaic**, a Linux phone shell with the look of Windows Phone
 - **favoritos**: the pictures starred in the viewer (`~/.config/mosaic/photos-favorites.json`).
 - Viewer: swipe between pictures, pinch or double-tap to zoom, tap to show/hide the AppBar: favorito, excluir (moves the file to the freedesktop trash, `~/.local/share/Trash`, after a confirmation), girar (rotates the image file a quarter turn). Compartilhar is there but disabled for now.
 - Videos in the collection open in [mosaic-video](https://github.com/mateusseiboth/mosaic-video).
+- "compartilhar" in the viewer lists the installed ways to share: Email (opens a new message with the picture attached, `mosaic-mail mailto:?attach=…`) and Bluetooth (`bluetooth-sendto`). The viewer's app bar is dark over the picture in both themes.
 - Thumbnails are made in Rust (`image` crate; a video frame with `ffmpeg` when installed) on a worker thread and cached in `~/.cache/mosaic-photos`.
 
 Part of Mosaic — see [mosaic-shell](https://github.com/mateusseiboth/mosaic-shell) and [mosaic-controls](https://github.com/mateusseiboth/mosaic-controls).

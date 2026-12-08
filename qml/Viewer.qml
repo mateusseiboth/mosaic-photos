@@ -92,10 +92,15 @@ Page {
 
     AppBar {
         visible: viewer.chrome
-        // A barra segue o tema, translúcida sobre a foto.
-        color: Theme.light ? "#ccdddddd" : "#cc1f1f1f"
+        // Translúcida e escura sobre a foto nos dois temas, como no telefone;
+        // os ícones ficam brancos (a AppBar escolhe pela cor).
+        color: "#cc000000"
         buttons: [
-            AppBarButton { icon: "share"; text: "compartilhar"; enabled: false },
+            AppBarButton {
+                icon: "share"; text: "compartilhar"
+                enabled: !!viewer.current && shareSheet.targets.length > 0
+                onClicked: shareSheet.open = true
+            },
             AppBarButton {
                 icon: "star"
                 text: viewer.current && viewer.current.favorite ? "desfavoritar" : "favorito"
@@ -108,6 +113,57 @@ Page {
                 onClicked: viewer.gallery.rotate(viewer.current.path)
             }
         ]
+    }
+
+    function openShare() { shareSheet.open = true }
+
+    // "compartilhar": the ways installed (Email, Bluetooth), full screen in
+    // the phone's list style.
+    Rectangle {
+        id: shareSheet
+        property bool open: false
+        readonly property var targets: viewer.gallery ? JSON.parse(viewer.gallery.shareTargets()) : []
+        anchors.fill: parent
+        z: 50
+        color: Theme.background
+        visible: open
+        MouseArea { anchors.fill: parent }
+        focus: open
+        onOpenChanged: if (open) forceActiveFocus()
+        Keys.onBackPressed: (e) => { shareSheet.open = false; e.accepted = true }
+
+        Column {
+            x: Theme.pageMargin
+            y: Theme.pageMargin
+            width: parent.width - Theme.pageMargin * 2
+            spacing: Theme.margin
+            Label { text: "COMPARTILHAR"; textStyle: "title" }
+            Repeater {
+                model: shareSheet.targets
+                delegate: Tilt {
+                    id: target
+                    required property var modelData
+                    width: parent.width
+                    height: 56
+                    Accessible.name: modelData.name
+                    onClicked: {
+                        shareSheet.open = false
+                        if (viewer.current && !viewer.gallery.share(modelData.id, viewer.current.path))
+                            shareFailed.show()
+                    }
+                    Label {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: target.modelData.name.toLowerCase()
+                        textStyle: "extraLarge"
+                    }
+                }
+            }
+        }
+    }
+    MessageBox {
+        id: shareFailed
+        title: "Não foi possível compartilhar"
+        message: "Tente novamente."
     }
 
     MessageBox {
