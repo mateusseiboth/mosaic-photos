@@ -58,6 +58,7 @@ Page {
                 anchors.centerIn: parent
                 name: "play"
                 size: 64
+                color: "#ffffff"
             }
             PinchHandler {
                 target: photo
@@ -81,7 +82,8 @@ Page {
         x: Theme.pageMargin
         y: Theme.margin * 2
         text: viewer.current ? new Date(viewer.current.time * 1000).toLocaleDateString(Qt.locale(), "d 'de' MMMM 'de' yyyy") : ""
-        color: Theme.foreground
+        // Sobre a foto: branco nos dois temas.
+        color: "#ffffff"
         font.family: Theme.fontFamily
         font.pixelSize: Theme.fontSmall
         style: Text.Raised
@@ -90,7 +92,8 @@ Page {
 
     AppBar {
         visible: viewer.chrome
-        color: "#cc1f1f1f"
+        // A barra segue o tema, translúcida sobre a foto.
+        color: Theme.light ? "#ccdddddd" : "#cc1f1f1f"
         buttons: [
             AppBarButton { icon: "share"; text: "compartilhar"; enabled: false },
             AppBarButton {
