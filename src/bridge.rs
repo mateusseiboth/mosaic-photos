@@ -31,6 +31,11 @@ pub mod qobject {
         fn rotate(self: Pin<&mut Gallery>, path: &QString);
         #[qinvokable]
         fn open_video(self: &Gallery, path: &QString);
+        /// JSON: [{id, name}], the installed ways to share.
+        #[qinvokable]
+        fn share_targets(self: &Gallery) -> QString;
+        #[qinvokable]
+        fn share(self: &Gallery, target: &QString, path: &QString) -> bool;
 
         #[qsignal]
         fn failed(self: Pin<&mut Gallery>, message: &QString);
@@ -171,5 +176,11 @@ impl qobject::Gallery {
 
     fn open_video(&self, path: &QString) {
         library::open_video(&path.to_string());
+    }
+    fn share_targets(&self) -> QString {
+        QString::from(&serde_json::to_string(&crate::share::installed_targets()).unwrap_or_else(|_| "[]".into()))
+    }
+    fn share(&self, target: &QString, path: &QString) -> bool {
+        crate::share::share(&target.to_string(), &path.to_string())
     }
 }

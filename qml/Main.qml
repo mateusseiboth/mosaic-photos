@@ -53,6 +53,8 @@ Window {
                 () => save("album"),
                 () => { stack.pop(); stack.push(Qt.resolvedUrl("Viewer.qml"), { gallery: gallery, items: items, index: 2 }) },
                 () => save("viewer"),
+                () => stack.currentItem.openShare(),
+                () => save("share"),
             ]
             if (step < steps.length) steps[step]()
             else Qt.quit()
